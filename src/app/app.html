@@ -1,0 +1,127 @@
+<div class="page">
+  <header class="top">
+    <a class="brand" href="#inicio">{{ t().brand }}</a>
+
+    <div class="top-right">
+      <nav class="nav">
+        <a href="#proyectos">{{ t().navProjects }}</a>
+        <a href="#stack">{{ t().navStack }}</a>
+        <a href="#contacto">{{ t().navContact }}</a>
+      </nav>
+
+      <div class="lang" role="group" [attr.aria-label]="t().langEs + ' / ' + t().langEn">
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="lang() === 'es'"
+          (click)="setLang('es')"
+          [attr.aria-pressed]="lang() === 'es'"
+        >
+          Spanish
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="lang() === 'en'"
+          (click)="setLang('en')"
+          [attr.aria-pressed]="lang() === 'en'"
+        >
+          English
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <p class="hero-brand">{{ t().brand }}</p>
+    <h1 class="hero-title">{{ t().heroTitle }}</h1>
+    <p class="hero-lead">{{ t().heroLead }}</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#proyectos">{{ t().ctaProjects }}</a>
+      <a class="btn ghost" href="#contacto">{{ t().ctaContact }}</a>
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+  </section>
+
+  <section class="section" id="proyectos">
+    <p class="eyebrow">{{ t().projectsEyebrow }}</p>
+    <h2>{{ t().projectsTitle }}</h2>
+    <p class="section-lead">{{ t().projectsLead }}</p>
+
+    <ul class="project-list">
+      @for (project of projects; track project.name; let i = $index) {
+        <li
+          class="project-row"
+          [class.clickable]="!!project.href"
+          [style.animation-delay]="i * 80 + 'ms'"
+          (click)="openProject(project)"
+          (keyup.enter)="openProject(project)"
+          [attr.tabindex]="project.href ? 0 : null"
+          [attr.role]="project.href ? 'link' : null"
+        >
+          <div class="project-main">
+            <div class="project-head">
+              <h3>{{ project.name }}</h3>
+              <span class="badge">{{ statusLabel(project.status) }}</span>
+            </div>
+            <p>{{ project.blurb[lang()] }}</p>
+            <div class="tags">
+              @for (tag of project.stack; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </div>
+          </div>
+          <span class="project-hint">
+            {{ project.href ? t().openLink : t().noPublicLink }}
+          </span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="section" id="stack">
+    <p class="eyebrow">{{ t().stackEyebrow }}</p>
+    <h2>{{ t().stackTitle }}</h2>
+    <p class="section-lead">{{ t().stackLead }}</p>
+    <ul class="stack-list">
+      <li><strong>.NET</strong> — {{ t().stackNet }}</li>
+      <li><strong>Angular</strong> — {{ t().stackAngular }}</li>
+      <li><strong>MAUI</strong> — {{ t().stackMaui }}</li>
+      <li><strong>AWS</strong> — {{ t().stackAws }}</li>
+    </ul>
+  </section>
+
+  <section class="section contact" id="contacto">
+    <p class="eyebrow">{{ t().contactEyebrow }}</p>
+    <h2>{{ t().contactTitle }}</h2>
+    <p class="section-lead">{{ t().contactLead }}</p>
+
+    <ul class="phones">
+      <li>
+        <a class="phone-link" href="tel:+12488818269">
+          <span class="flag" aria-hidden="true">🇺🇸</span>
+          <span>+1 248-881-8269</span>
+        </a>
+      </li>
+      <li>
+        <a class="phone-link" href="tel:+527207306801">
+          <span class="flag" aria-hidden="true">🇲🇽</span>
+          <span>+52 720-730-6801</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="mailto:macreforever@gmail.com">{{ t().writeEmail }}</a>
+      <a class="btn ghost" href="https://www.macrestore.com.mx" target="_blank" rel="noopener">
+        MacreStore
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>{{ t().brand }}</span>
+    <span>{{ t().footerNote }}</span>
+  </footer>
+</div>
