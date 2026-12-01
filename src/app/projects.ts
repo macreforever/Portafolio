@@ -35,12 +35,12 @@ export const PROJECTS: Project[] = [
   {
     name: 'TareasWeb',
     blurb: {
-      es: 'Cliente Angular que lista y crea tareas contra la API, con formulario reactivo e interceptor de auth.',
-      en: 'Angular client that lists and creates tasks against the API, with reactive forms and an auth interceptor.',
+      es: 'Cliente Angular en AWS Amplify: lista y crea tareas contra la API, con formulario reactivo e interceptor.',
+      en: 'Angular client on AWS Amplify: lists and creates tasks against the API, with reactive forms and an interceptor.',
     },
-    stack: ['Angular', 'RxJS', 'HttpClient'],
-    status: 'github',
-    href: 'https://github.com/macreforever/TareasWeb',
+    stack: ['Angular', 'RxJS', 'HttpClient', 'AWS Amplify'],
+    status: 'demo',
+    href: 'https://master.d2ho0lrhmqiju2.amplifyapp.com/',
   },
   {
     name: 'TareasMaui',
