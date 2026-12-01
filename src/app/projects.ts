@@ -25,12 +25,12 @@ export const PROJECTS: Project[] = [
   {
     name: 'TareasApi',
     blurb: {
-      es: 'API ASP.NET Core con listado y alta de tareas, validación, CORS, autenticación Bearer y Swagger.',
-      en: 'ASP.NET Core API for listing and creating tasks, with validation, CORS, Bearer auth, and Swagger.',
+      es: 'API ASP.NET Core en AWS Elastic Beanstalk: tareas, validación, CORS, Bearer y Swagger en vivo.',
+      en: 'ASP.NET Core API on AWS Elastic Beanstalk: tasks, validation, CORS, Bearer auth, and live Swagger.',
     },
-    stack: ['.NET 9', 'ASP.NET Core', 'Swagger'],
-    status: 'github',
-    href: 'https://github.com/macreforever/TareasApi',
+    stack: ['.NET 9', 'ASP.NET Core', 'Swagger', 'AWS'],
+    status: 'demo',
+    href: 'http://tareasapi-env.eba-m3zxhbnx.us-east-2.elasticbeanstalk.com/swagger/index.html',
   },
   {
     name: 'TareasWeb',
